@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { Button } from "@/components/ui/button";
 import { DEMO_PROFILES, type DemoRole } from "@/lib/demo";
 import { demoSignIn, type DemoState } from "./demo-actions";
 
@@ -40,9 +41,9 @@ export function DemoSignIn({ initial = "guard" }: { initial?: DemoRole }) {
           <span className="ma-circle"><Icon name="circle-alert" /></span><span className="ma-banner__text">{state.error}</span>
         </div>
       ) : null}
-      <button type="submit" className="ma-btn ma-btn--primary ma-btn--block" disabled={pending}>
+      <Button type="submit" size="lg" className="w-full" disabled={pending}>
         <Icon name="arrow-right" />{pending ? "Signing in…" : `Sign in as ${role === "guard" ? "Guard" : "Admin"}`}
-      </button>
+      </Button>
       {/* Demo viewers in the evening or abroad saw Approve locked and thought it was broken (Iteration 3, F15). */}
       <p className="ma-note ma-demo__hours"><Icon name="clock" size={16} /> The sample campus is open 10 AM–6 PM India time. Outside those hours the guard&apos;s Approve is locked, as it would be at a real gate.</p>
     </form>

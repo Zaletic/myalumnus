@@ -1,0 +1,38 @@
+{
+  "node": {
+    "601cdbcef62b8ebf36b16ee81b265935fbcc7cc327": {
+      "workers": {
+        "app/admin/alumni/[id]/page": {
+          "moduleId": 34880,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "savePerson",
+      "filename": "src/app/admin/alumni/actions.ts"
+    },
+    "40c31db934274112fd315992b15b2a0a095462b92b": {
+      "workers": {
+        "app/admin/alumni/[id]/page": {
+          "moduleId": 34880,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "removePhoto",
+      "filename": "src/app/admin/alumni/actions.ts"
+    },
+    "60f27608c462affd69e50ad000d0010c4faca07e00": {
+      "workers": {
+        "app/admin/alumni/[id]/page": {
+          "moduleId": 34880,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "uploadPhoto",
+      "filename": "src/app/admin/alumni/actions.ts"
+    }
+  },
+  "edge": {}
+}

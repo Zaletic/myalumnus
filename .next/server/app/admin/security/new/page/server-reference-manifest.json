@@ -1,0 +1,16 @@
+{
+  "node": {
+    "60709e776590258782330c0807a9a6faad4f558603": {
+      "workers": {
+        "app/admin/security/new/page": {
+          "moduleId": 26377,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveStaff",
+      "filename": "src/app/admin/security/actions.ts"
+    }
+  },
+  "edge": {}
+}

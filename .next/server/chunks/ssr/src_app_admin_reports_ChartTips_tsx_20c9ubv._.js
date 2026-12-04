@@ -1,0 +1,3 @@
+module.exports=[96454,a=>{"use strict";var b=a.i(87924),c=a.i(72131);a.s(["ChartTips",0,function(){let a=(0,c.useRef)(null);return(0,c.useEffect)(()=>{let b=b=>{let c=a.current;if(!c)return;let d=b.target?.closest?.("[data-tip]");if(!d||"touch"===b.pointerType){c.hidden=!0;return}c.textContent=d.getAttribute("data-tip"),c.style.left=`${b.clientX}px`,c.style.top=`${b.clientY}px`,c.hidden=!1};return document.addEventListener("pointermove",b),()=>document.removeEventListener("pointermove",b)},[]),(0,b.jsx)("div",{ref:a,className:"ma-chart-tip",hidden:!0,"aria-hidden":"true"})}])}];
+
+//# sourceMappingURL=src_app_admin_reports_ChartTips_tsx_20c9ubv._.js.map

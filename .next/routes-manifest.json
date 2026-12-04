@@ -1,0 +1,343 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ],
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'"
+        }
+      ],
+      "regex": "^/sw\\.js(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/admin/alumni/[id]",
+      "regex": "^/admin/alumni/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/alumni/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/admin/case/[id]",
+      "regex": "^/admin/case/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/case/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/admin/history/[id]",
+      "regex": "^/admin/history/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/history/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/admin/security/[id]",
+      "regex": "^/admin/security/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/security/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/admin/visitors/[id]",
+      "regex": "^/admin/visitors/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/visitors/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/gate/case/[id]",
+      "regex": "^/gate/case/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/gate/case/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/gate/family/visit/[id]",
+      "regex": "^/gate/family/visit/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/gate/family/visit/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/gate/family/[id]",
+      "regex": "^/gate/family/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/gate/family/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/gate/inside/[id]",
+      "regex": "^/gate/inside/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/gate/inside/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/gate/person/[id]",
+      "regex": "^/gate/person/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/gate/person/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/admin",
+      "regex": "^/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin(?:/)?$"
+    },
+    {
+      "page": "/admin/alumni",
+      "regex": "^/admin/alumni(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/alumni(?:/)?$"
+    },
+    {
+      "page": "/admin/alumni/new",
+      "regex": "^/admin/alumni/new(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/alumni/new(?:/)?$"
+    },
+    {
+      "page": "/admin/alumni/upload",
+      "regex": "^/admin/alumni/upload(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/alumni/upload(?:/)?$"
+    },
+    {
+      "page": "/admin/campus",
+      "regex": "^/admin/campus(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/campus(?:/)?$"
+    },
+    {
+      "page": "/admin/history",
+      "regex": "^/admin/history(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/history(?:/)?$"
+    },
+    {
+      "page": "/admin/history/export",
+      "regex": "^/admin/history/export(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/history/export(?:/)?$"
+    },
+    {
+      "page": "/admin/reports",
+      "regex": "^/admin/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reports(?:/)?$"
+    },
+    {
+      "page": "/admin/reports/export",
+      "regex": "^/admin/reports/export(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reports/export(?:/)?$"
+    },
+    {
+      "page": "/admin/security",
+      "regex": "^/admin/security(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/security(?:/)?$"
+    },
+    {
+      "page": "/admin/security/new",
+      "regex": "^/admin/security/new(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/security/new(?:/)?$"
+    },
+    {
+      "page": "/admin/visitors",
+      "regex": "^/admin/visitors(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/visitors(?:/)?$"
+    },
+    {
+      "page": "/admin/visitors/new",
+      "regex": "^/admin/visitors/new(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/visitors/new(?:/)?$"
+    },
+    {
+      "page": "/apple-icon.png",
+      "regex": "^/apple\\-icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/apple\\-icon\\.png(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/gate",
+      "regex": "^/gate(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate(?:/)?$"
+    },
+    {
+      "page": "/gate/cases",
+      "regex": "^/gate/cases(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/cases(?:/)?$"
+    },
+    {
+      "page": "/gate/expected",
+      "regex": "^/gate/expected(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/expected(?:/)?$"
+    },
+    {
+      "page": "/gate/family",
+      "regex": "^/gate/family(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/family(?:/)?$"
+    },
+    {
+      "page": "/gate/hold",
+      "regex": "^/gate/hold(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/hold(?:/)?$"
+    },
+    {
+      "page": "/gate/inside",
+      "regex": "^/gate/inside(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/inside(?:/)?$"
+    },
+    {
+      "page": "/gate/insights",
+      "regex": "^/gate/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/insights(?:/)?$"
+    },
+    {
+      "page": "/gate/same-name",
+      "regex": "^/gate/same\\-name(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/same\\-name(?:/)?$"
+    },
+    {
+      "page": "/gate/settings",
+      "regex": "^/gate/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gate/settings(?:/)?$"
+    },
+    {
+      "page": "/icon.svg",
+      "regex": "^/icon\\.svg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.svg(?:/)?$"
+    },
+    {
+      "page": "/manifest.webmanifest",
+      "regex": "^/manifest\\.webmanifest(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
+    },
+    {
+      "page": "/sign-in",
+      "regex": "^/sign\\-in(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sign\\-in(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

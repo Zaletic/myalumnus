@@ -5,6 +5,7 @@ import "@/styles/tokens.css";
 import "@/styles/components.css";
 import "@/styles/screens.css";
 import "./app.css";
+import "@/styles/modern.css";
 
 export const metadata: Metadata = {
   title: { default: "My Alumnus", template: "%s · My Alumnus" },

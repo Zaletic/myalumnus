@@ -1,0 +1,38 @@
+{
+  "node": {
+    "60b0e0e7063d5b6db429bcdae269e3e9a140d03f4f": {
+      "workers": {
+        "app/admin/alumni/upload/page": {
+          "moduleId": 16825,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "bulkSave",
+      "filename": "src/app/admin/alumni/actions.ts"
+    },
+    "4018092aeaa0b2dc8723e933291a75d3c8a53e443a": {
+      "workers": {
+        "app/admin/alumni/upload/page": {
+          "moduleId": 16825,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "rollLookup",
+      "filename": "src/app/admin/alumni/actions.ts"
+    },
+    "60f27608c462affd69e50ad000d0010c4faca07e00": {
+      "workers": {
+        "app/admin/alumni/upload/page": {
+          "moduleId": 16825,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "uploadPhoto",
+      "filename": "src/app/admin/alumni/actions.ts"
+    }
+  },
+  "edge": {}
+}
