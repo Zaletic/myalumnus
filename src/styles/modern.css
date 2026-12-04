@@ -1,0 +1,233 @@
+/* My Alumnus showcase redesign (Dec 2026): shadcn/ui (Base UI) + Tailwind v4 theme, mapped onto the existing --ma-* tokens
+   so light and dark both follow. Tailwind's preflight is NOT imported, so the hand-written ma-* system keeps working.
+   Layer 1: shadcn theme. Layer 2: a modern skin over the ma-* building blocks. Layer 3: motion (all reduced-motion safe). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline {
+  --color-background: var(--ma-color-bg-canvas);
+  --color-foreground: var(--ma-color-text-primary);
+  --color-card: var(--ma-color-bg-card);
+  --color-card-foreground: var(--ma-color-text-primary);
+  --color-primary: var(--ma-color-interactive-primary);
+  --color-primary-foreground: var(--ma-color-white);
+  --color-secondary: var(--ma-color-bg-container);
+  --color-secondary-foreground: var(--ma-color-text-primary);
+  --color-muted: var(--ma-color-bg-canvas);
+  --color-muted-foreground: var(--ma-color-text-secondary);
+  --color-destructive: var(--ma-color-decision-deny);
+  --color-border: var(--ma-color-border-divider);
+  --color-ring: var(--ma-color-signal-500);
+  --radius-2xl: 1.25rem;
+}
+
+:root {
+  --mx-shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.08);
+  --mx-shadow-md: 0 4px 10px -2px rgb(16 24 40 / 0.10), 0 2px 4px -2px rgb(16 24 40 / 0.06);
+  --mx-shadow-lg: 0 16px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.08);
+  --mx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mx-ring: color-mix(in srgb, var(--ma-color-signal-500) 40%, transparent);
+}
+:root[data-theme="dark"] { --mx-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4); --mx-shadow-md: 0 6px 14px -4px rgb(0 0 0 / 0.55); --mx-shadow-lg: 0 18px 36px -8px rgb(0 0 0 / 0.65); }
+
+/* ---------- Skin ---------- */
+body { -webkit-font-smoothing: antialiased; letter-spacing: -0.003em; }
+html, body { background: radial-gradient(1200px 520px at 85% -10%, color-mix(in srgb, var(--ma-color-signal-500) 9%, transparent), transparent 70%), var(--ma-color-bg-canvas); background-attachment: fixed; }
+
+/* Cards and panels: white surface, hairline border, soft shadow (shadcn Card look). */
+.ma-panel { background: var(--ma-color-bg-card); border: 1px solid var(--ma-color-border-divider); box-shadow: var(--mx-shadow-sm); }
+.ma-list, .ma-chart-card, .ma-chart-kpi, .ma-say, .ma-step, .ma-table-wrap { border: 1px solid var(--ma-color-border-divider); }
+.ma-list { background: var(--ma-color-bg-container); }
+.ma-chart-card, .ma-chart-kpi { box-shadow: var(--mx-shadow-sm); transition: box-shadow 200ms var(--mx-ease), transform 200ms var(--mx-ease); }
+.ma-chart-kpi { background: var(--ma-color-bg-card); }
+.ma-chart-kpi__v { font-size: 2.25rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.ma-rail { box-shadow: var(--mx-shadow-md); border: 1px solid var(--ma-color-border-divider); }
+.ma-signin__card { box-shadow: var(--mx-shadow-lg); border: 1px solid var(--ma-color-border-divider); }
+.ma-titlebar h1 { letter-spacing: -0.02em; }
+.ma-panel__title { letter-spacing: -0.01em; }
+
+/* Buttons: lift on hover, press on click. The decision buttons (Approve / Deny / Hold) keep their sizes and colours. */
+.ma-btn, .ma-decision { transition: transform 150ms var(--mx-ease), box-shadow 200ms var(--mx-ease), background-color 150ms, gap var(--ma-button-decision-icon-reveal-duration) var(--ma-button-decision-icon-reveal-easing); }
+.ma-btn--primary, .ma-decision { box-shadow: var(--mx-shadow-sm); }
+@media (hover: hover) {
+  .ma-btn:not([aria-disabled="true"]):not(:disabled):hover, .ma-decision:not([aria-disabled="true"]):hover { transform: translateY(-1px); box-shadow: var(--mx-shadow-md); }
+}
+.ma-btn:not([aria-disabled="true"]):not(:disabled):active, .ma-decision:not([aria-disabled="true"]):active { transform: translateY(0) scale(0.975); box-shadow: none; }
+.ma-btn:focus-visible, .ma-decision:focus-visible { box-shadow: 0 0 0 4px var(--mx-ring); }
+
+/* Fields: ring on focus. */
+.ma-field__box { transition: box-shadow 160ms var(--mx-ease), background-color 160ms; }
+.ma-field__box:focus-within { box-shadow: 0 0 0 4px var(--mx-ring); }
+
+/* Rows: gentle highlight and a nudge of the text on hover. Photos are never transformed or filtered. */
+.ma-row { transition: background-color 160ms var(--mx-ease); }
+@media (hover: hover) { .ma-row:not(.ma-row--static):hover { background-color: color-mix(in srgb, var(--ma-color-signal-500) 6%, transparent); } }
+.ma-row__text { transition: transform 200ms var(--mx-ease); }
+@media (hover: hover) { .ma-row:not(.ma-row--static):hover .ma-row__text { transform: translateX(2px); } }
+
+/* Chips and banners: a touch of definition. */
+.ma-chip { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_fg) 18%, transparent); font-weight: 600; }
+.ma-banner { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_fg) 16%, transparent), var(--mx-shadow-sm); }
+
+/* Rail: the current page is a pill that glides, items press. */
+.ma-rail__item { transition: background-color 160ms var(--mx-ease), color 160ms, transform 150ms var(--mx-ease); }
+.ma-rail__item:active { transform: scale(0.94); }
+.ma-rail__item[aria-current="page"] { box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--ma-color-signal-500) 55%, transparent); }
+
+/* Tables: row hover. */
+.ma-table tbody tr { transition: background-color 140ms; }
+@media (hover: hover) { .ma-table tbody tr:hover { background-color: color-mix(in srgb, var(--ma-color-signal-500) 5%, transparent); } }
+.ma-table th { text-transform: none; letter-spacing: 0; }
+
+/* Demo role cards (sign-in). */
+.ma-role { transition: box-shadow 180ms var(--mx-ease), transform 180ms var(--mx-ease); }
+@media (hover: hover) { .ma-role:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--ma-color-text-secondary), var(--mx-shadow-md); } }
+.ma-role:has(input:checked) { box-shadow: inset 0 0 0 2px var(--ma-color-signal-500), var(--mx-shadow-md); }
+
+/* Skeletons: shimmer instead of a flat grey. */
+.ma-skel { background: linear-gradient(100deg, var(--ma-list-skeleton) 30%, color-mix(in srgb, var(--ma-list-skeleton) 55%, var(--ma-color-bg-card)) 50%, var(--ma-list-skeleton) 70%); background-size: 200% 100%; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mx-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes mx-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+  @keyframes mx-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes mx-shimmer { to { background-position: -200% 0; } }
+  @keyframes mx-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--_fg) 35%, transparent), var(--mx-shadow-sm); } 50% { box-shadow: 0 0 0 7px transparent, var(--mx-shadow-sm); } }
+
+  /* Page content settles in, one block after another. */
+  .ma-titlebar { animation: mx-rise 420ms var(--mx-ease) both; }
+  .ma-shell__body > *, .ma-columns > * > *, .ma-signin__card { animation: mx-rise 480ms var(--mx-ease) both; }
+  .ma-columns > :nth-child(2) > * { animation-delay: 80ms; }
+  .ma-columns > * > :nth-child(2) { animation-delay: 70ms; }
+  .ma-columns > * > :nth-child(3) { animation-delay: 140ms; }
+  .ma-columns > * > :nth-child(n+4) { animation-delay: 200ms; }
+  .ma-chart-grid4 > * { animation: mx-pop 420ms var(--mx-ease) both; }
+  .ma-chart-grid4 > :nth-child(2) { animation-delay: 60ms; } .ma-chart-grid4 > :nth-child(3) { animation-delay: 120ms; } .ma-chart-grid4 > :nth-child(4) { animation-delay: 180ms; }
+  .ma-chart-card { animation: mx-rise 480ms var(--mx-ease) both; animation-delay: 200ms; }
+  .ma-role__icon { transition: background-color 200ms, color 200ms, transform 240ms var(--mx-ease); }
+  .ma-role:has(input:checked) .ma-role__icon { transform: scale(1.08); }
+
+  /* List rows cascade in. */
+  .ma-list > li { animation: mx-rise 380ms var(--mx-ease) both; }
+  .ma-list > li:nth-child(1) { animation-delay: 60ms; } .ma-list > li:nth-child(2) { animation-delay: 100ms; } .ma-list > li:nth-child(3) { animation-delay: 140ms; }
+  .ma-list > li:nth-child(4) { animation-delay: 180ms; } .ma-list > li:nth-child(5) { animation-delay: 220ms; } .ma-list > li:nth-child(n+6) { animation-delay: 260ms; }
+  .ma-table tbody tr { animation: mx-fade 360ms var(--mx-ease) both; }
+
+  /* Banners and escalation: draw the eye once. */
+  .ma-banner { animation: mx-pop 360ms var(--mx-ease) both; }
+  .ma-banner--escalation .ma-circle { animation: mx-pulse 2.4s ease-in-out 600ms 3; border-radius: 50%; }
+
+  /* Record and ID photos: fade in only, no filter, no scale. */
+  .ma-row__photo img, .ma-mini__photo img, .ma-record img { animation: mx-fade 400ms ease-out both; }
+
+  /* Skeleton shimmer. */
+  .ma-skel { animation: mx-shimmer 1.4s linear infinite; }
+
+  /* Route changes (React ViewTransition in components/Shell): a short crossfade. */
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 180ms; animation-timing-function: var(--mx-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-skel { background: var(--ma-list-skeleton); }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* =====================================================================================================
+   Bold pass (v2): a clearly different look. Deep navy rail, gradient hero KPI, large type, card rows,
+   glowing primary actions. Still only tokens and brand blue; no new images; photos are never filtered.
+   ===================================================================================================== */
+:root { --mx-ink: #0e1633; --mx-blue-hi: #5a82ff; --mx-blue-lo: #2447d4; --mx-glow: rgb(47 93 255 / 0.55); }
+
+:root:not([data-theme="dark"]) html, :root:not([data-theme="dark"]) body, html:not([data-theme="dark"]) body, html:not([data-theme="dark"]) {
+  background:
+    radial-gradient(900px 480px at 92% -8%, rgb(90 130 255 / 0.22), transparent 65%),
+    radial-gradient(700px 420px at -5% 40%, rgb(160 190 255 / 0.25), transparent 70%),
+    linear-gradient(180deg, #f3f6ff 0%, #eef2fb 100%);
+  background-attachment: fixed;
+}
+html:not([data-theme="dark"]) .ma-signin { background: transparent; }
+
+/* Headline type */
+.ma-titlebar h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; }
+.ma-panel__title { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: var(--ma-space-3); flex-wrap: wrap; }
+.ma-identity { background: rgb(255 255 255 / 0.7); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--mx-shadow-sm); font-weight: 600; }
+html[data-theme="dark"] .ma-identity { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.12); }
+
+/* Panels: bigger, softer, floating. */
+.ma-panel { border: 1px solid rgb(255 255 255 / 0.8); border-radius: 28px; padding: 26px; box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 12px 32px -14px rgb(30 50 120 / 0.22), 0 2px 6px rgb(30 50 120 / 0.06); }
+html[data-theme="dark"] .ma-panel { border-color: rgb(255 255 255 / 0.08); }
+
+/* Rows become individual cards. */
+.ma-list { background: transparent; border: 0; padding: 0; display: grid; gap: 10px; }
+.ma-list > li + li { border-top: 0; }
+.ma-row { min-height: 76px; padding: 10px 16px; border-radius: 20px; background: var(--ma-color-bg-container); border: 1px solid var(--ma-color-border-divider); transition: transform 220ms var(--mx-ease), box-shadow 220ms var(--mx-ease), background-color 180ms, border-color 180ms; }
+.ma-row--static { padding-block: 10px; }
+.ma-row__photo { border-radius: 16px; box-shadow: 0 0 0 3px var(--ma-color-bg-card), 0 4px 10px rgb(20 30 70 / 0.14); }
+.ma-row__text b { font-weight: 650; font-size: 1.0625rem; letter-spacing: -0.01em; }
+@media (hover: hover) {
+  .ma-row:not(.ma-row--static):hover { transform: translateY(-3px); background: var(--ma-color-bg-card); border-color: color-mix(in srgb, var(--ma-color-signal-500) 35%, transparent); box-shadow: 0 14px 28px -12px rgb(47 93 255 / 0.35); }
+  .ma-row:not(.ma-row--static):hover .ma-row__text { transform: none; }
+}
+.ma-row__chev { color: var(--ma-color-signal-500); }
+
+/* KPI cards: the first is a gradient hero, the rest carry an accent line. */
+.ma-stats .ma-card, .ma-chart-kpi { position: relative; overflow: hidden; border-radius: 24px; padding: 22px 22px 20px; border: 1px solid rgb(255 255 255 / 0.85); background: var(--ma-color-bg-card); box-shadow: 0 12px 28px -16px rgb(30 50 120 / 0.28), 0 2px 5px rgb(30 50 120 / 0.06); transition: transform 240ms var(--mx-ease), box-shadow 240ms var(--mx-ease); text-decoration: none; gap: 2px; }
+.ma-stats .ma-card::before, .ma-chart-kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--mx-blue-hi), rgb(90 130 255 / 0.15)); }
+.ma-stats .ma-card__value, .ma-chart-kpi__v { font-size: 3rem; line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; }
+.ma-stats .ma-card__label, .ma-chart-kpi__l { font-weight: 600; letter-spacing: 0; }
+.ma-stats .ma-card:first-child, .ma-chart-grid4 > .ma-chart-kpi:first-child { background: linear-gradient(140deg, var(--mx-blue-hi) 0%, #2f5dff 45%, var(--mx-blue-lo) 100%); color: #fff; border-color: transparent; box-shadow: 0 18px 36px -14px var(--mx-glow); }
+.ma-stats .ma-card:first-child *, .ma-chart-grid4 > .ma-chart-kpi:first-child * { color: #fff; }
+.ma-stats .ma-card:first-child::before, .ma-chart-grid4 > .ma-chart-kpi:first-child::before { background: rgb(255 255 255 / 0.35); }
+.ma-stats .ma-card:first-child::after { content: ""; position: absolute; right: -40px; bottom: -50px; width: 150px; height: 150px; border-radius: 50%; background: rgb(255 255 255 / 0.12); }
+@media (hover: hover) { .ma-stats .ma-card:hover, .ma-chart-kpi:hover { transform: translateY(-4px); } }
+
+/* Rail: deep navy with a glowing current item. */
+.ma-rail { background: linear-gradient(180deg, #17224a 0%, var(--mx-ink) 100%); border: 1px solid rgb(255 255 255 / 0.08); box-shadow: 0 24px 40px -18px rgb(14 22 51 / 0.65); --ma-rail-item-text: rgb(255 255 255 / 0.62); --ma-rail-item-text-hover: #fff; }
+.ma-rail__logo { background: #fff; color: var(--ma-color-signal-500); border: 0; box-shadow: 0 6px 16px -4px rgb(0 0 0 / 0.5); }
+.ma-rail__item { color: rgb(255 255 255 / 0.66); }
+@media (hover: hover) { .ma-rail__item:not([aria-current="page"]):not([aria-disabled="true"]):hover { background-color: rgb(255 255 255 / 0.1); color: #fff; } }
+.ma-rail__item[aria-current="page"] { background: linear-gradient(140deg, var(--mx-blue-hi), #2f5dff 55%, var(--mx-blue-lo)); color: #fff; box-shadow: 0 10px 22px -6px var(--mx-glow), 0 0 0 1px rgb(255 255 255 / 0.14) inset; }
+.ma-rail__toggle { color: rgb(255 255 255 / 0.66); }
+.ma-brand__name, .ma-rail__brandname { color: var(--ma-color-text-primary); }
+
+/* Buttons: glowing primary, white secondary, colourful decisions. */
+.ma-btn--primary { background: linear-gradient(140deg, var(--mx-blue-hi), #2f5dff 55%, var(--mx-blue-lo)); color: #fff; box-shadow: 0 10px 22px -8px var(--mx-glow); font-weight: 650; }
+.ma-btn--secondary { background: var(--ma-color-bg-card); box-shadow: inset 0 0 0 1px var(--ma-color-border-divider), var(--mx-shadow-sm); }
+.ma-btn--secondary:not([aria-disabled="true"]):not(:disabled):hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ma-color-signal-500) 45%, transparent), var(--mx-shadow-md); }
+.ma-decision { font-weight: 700; letter-spacing: 0.005em; }
+.ma-decision:not(.ma-decision--deny):not(.ma-decision--hold) { background: linear-gradient(140deg, #2f9a5f, #1c6f43); box-shadow: 0 12px 24px -10px rgb(28 111 67 / 0.7); }
+.ma-decision--deny { background: linear-gradient(140deg, #d94a4a, #a42525); box-shadow: 0 12px 24px -10px rgb(164 37 37 / 0.65); }
+.ma-decision--hold { background: linear-gradient(140deg, #ffd04a, #f5b014); box-shadow: 0 12px 24px -10px rgb(245 176 20 / 0.7); }
+.ma-decision[aria-disabled="true"] { background: var(--ma-button-decision-disabled-bg); box-shadow: none; }
+
+/* Fields: taller, with a clear focus glow. */
+.ma-field__box { min-height: 54px; background: var(--ma-color-bg-card); box-shadow: inset 0 0 0 1px var(--ma-color-border-divider), var(--mx-shadow-sm); }
+.ma-field__box:focus-within { box-shadow: inset 0 0 0 2px var(--ma-color-signal-500), 0 0 0 6px color-mix(in srgb, var(--ma-color-signal-500) 20%, transparent); }
+.ma-field__label { font-weight: 650; }
+
+/* Chips: stronger. */
+.ma-chip { font-weight: 650; padding-block: 2px; }
+.ma-banner { border-radius: 22px; box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--_fg) 55%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--_fg) 18%, transparent); }
+
+/* Tables. */
+.ma-table-wrap { border-radius: 24px; overflow: hidden; box-shadow: 0 12px 28px -16px rgb(30 50 120 / 0.28); }
+.ma-table th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; background: var(--ma-color-bg-container); }
+.ma-table td { padding-block: 16px; }
+
+/* Sign-in. */
+.ma-signin__card { border-radius: 32px; padding: 36px; border: 1px solid rgb(255 255 255 / 0.9); box-shadow: 0 32px 64px -24px rgb(30 50 120 / 0.38); }
+.ma-role { border-radius: 22px; }
+.ma-role:has(input:checked) { background: color-mix(in srgb, var(--ma-color-signal-500) 6%, var(--ma-color-bg-card)); }
+.ma-role:has(input:checked) .ma-role__icon { background: linear-gradient(140deg, var(--mx-blue-hi), var(--mx-blue-lo)); box-shadow: 0 8px 18px -6px var(--mx-glow); }
+
+/* Entry motion: KPI numbers and hero get a livelier arrival. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mx-glow { 0%, 100% { box-shadow: 0 18px 36px -14px var(--mx-glow); } 50% { box-shadow: 0 22px 46px -10px rgb(47 93 255 / 0.8); } }
+  .ma-stats .ma-card:first-child { animation: mx-pop 420ms var(--mx-ease) both, mx-glow 3.6s ease-in-out 1s infinite; }
+  .ma-rail { animation: mx-fade 500ms ease-out both; }
+  .ma-rail__item { animation: mx-rise 420ms var(--mx-ease) both; }
+  .ma-rail__item:nth-child(2) { animation-delay: 40ms; } .ma-rail__item:nth-child(3) { animation-delay: 80ms; } .ma-rail__item:nth-child(4) { animation-delay: 120ms; }
+  .ma-rail__item:nth-child(5) { animation-delay: 160ms; } .ma-rail__item:nth-child(6) { animation-delay: 200ms; } .ma-rail__item:nth-child(n+7) { animation-delay: 240ms; }
+}

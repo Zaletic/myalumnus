@@ -1,0 +1,3 @@
+module.exports=[61852,a=>{"use strict";var b=a.i(40204);a.s([],98068),a.i(98068),a.s(["40c8d3414c9e46fc1ab800e643d485fb2df051c821",()=>b.syncOffline,"608c854c7ededa4fc114001260ea78883ec5794ee4",()=>b.logFamily],61852)},24918,a=>{"use strict";let b="1"===process.env.NEXT_PUBLIC_DEMO_MODE;a.s(["DEMO_MODE",0,b,"DEMO_PROFILES",0,{guard:{name:"Gate 1",detail:"Guard device",icon:"university",userId:"guard.demo"},admin:{name:"Campus Admin",detail:"Admin",icon:"user-check",userId:"admin.demo"}}])}];
+
+//# sourceMappingURL=_10kf1z2._.js.map

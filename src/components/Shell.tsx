@@ -1,5 +1,7 @@
 export type NavItem = { href: string; label: string; icon: string; soon?: boolean };
 
+import { ViewTransition } from "react";
+
 /**
  * One page inside a console frame (components/Frame.tsx, drawn by the console layout): the title row and the
  * content columns. The page's <main> spans the frame's title row and content row (CSS subgrid), so its title sits
@@ -14,6 +16,7 @@ export function Shell({ title, actions, children, aside, banner }: {
         <h1>{title}</h1>
         {actions ? <div className="ma-actions">{actions}</div> : null}
       </header>
+      <ViewTransition>
       <div className="ma-shell__body">
         {banner}
         <div className={`ma-columns${aside ? "" : " ma-columns--single"}`}>
@@ -21,6 +24,7 @@ export function Shell({ title, actions, children, aside, banner }: {
           {aside ? <aside>{aside}</aside> : null}
         </div>
       </div>
+      </ViewTransition>
     </main>
   );
 }

@@ -1,0 +1,16 @@
+{
+  "node": {
+    "601cdbcef62b8ebf36b16ee81b265935fbcc7cc327": {
+      "workers": {
+        "app/admin/alumni/new/page": {
+          "moduleId": 78006,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "savePerson",
+      "filename": "src/app/admin/alumni/actions.ts"
+    }
+  },
+  "edge": {}
+}

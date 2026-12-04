@@ -1,0 +1,3 @@
+module.exports=[27572,a=>{"use strict";var b=a.i(7997),c=a.i(5246);async function d({children:a}){let e=await (0,c.cookies)(),f=e.get("ma-theme")?.value==="dark"?"dark":"light",g=e.get("ma-text")?.value;return(0,b.jsx)("html",{lang:"en","data-theme":f,"data-text":"large"===g||"larger"===g?g:void 0,children:(0,b.jsx)("body",{children:a})})}a.s(["default",0,d,"metadata",0,{title:{default:"My Alumnus",template:"%s · My Alumnus"},description:"Campus-gate visitor verification: guard and admin consoles.",robots:{index:!1,follow:!1}},"viewport",0,{width:"device-width",initialScale:1}])},50645,function(a){a.n(a.i(27572))}];
+
+//# sourceMappingURL=src_app_layout_tsx_0r5yz5t._.js.map

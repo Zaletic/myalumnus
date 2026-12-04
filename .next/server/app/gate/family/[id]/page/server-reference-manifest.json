@@ -1,0 +1,27 @@
+{
+  "node": {
+    "40c8d3414c9e46fc1ab800e643d485fb2df051c821": {
+      "workers": {
+        "app/gate/family/[id]/page": {
+          "moduleId": 61852,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "syncOffline",
+      "filename": "src/app/gate/actions.ts"
+    },
+    "608c854c7ededa4fc114001260ea78883ec5794ee4": {
+      "workers": {
+        "app/gate/family/[id]/page": {
+          "moduleId": 61852,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "logFamily",
+      "filename": "src/app/gate/actions.ts"
+    }
+  },
+  "edge": {}
+}

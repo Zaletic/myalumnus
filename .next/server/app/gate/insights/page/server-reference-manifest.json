@@ -1,0 +1,16 @@
+{
+  "node": {
+    "40c8d3414c9e46fc1ab800e643d485fb2df051c821": {
+      "workers": {
+        "app/gate/insights/page": {
+          "moduleId": 5263,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "syncOffline",
+      "filename": "src/app/gate/actions.ts"
+    }
+  },
+  "edge": {}
+}

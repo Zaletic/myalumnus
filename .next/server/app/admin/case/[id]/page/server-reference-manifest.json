@@ -1,0 +1,27 @@
+{
+  "node": {
+    "60ec08fa311d8375264ec4614a5473415dd406bb57": {
+      "workers": {
+        "app/admin/case/[id]/page": {
+          "moduleId": 69720,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "decideHeldCase",
+      "filename": "src/app/admin/actions.ts"
+    },
+    "40a4b60ee6f7448cda64579b1c7bffd413f2434d59": {
+      "workers": {
+        "app/admin/case/[id]/page": {
+          "moduleId": 69720,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "linkCasePerson",
+      "filename": "src/app/admin/actions.ts"
+    }
+  },
+  "edge": {}
+}

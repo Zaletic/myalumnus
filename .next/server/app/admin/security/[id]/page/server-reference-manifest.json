@@ -1,0 +1,27 @@
+{
+  "node": {
+    "40f12dd1d49f1335a05acb26c377ce10c7a8a005aa": {
+      "workers": {
+        "app/admin/security/[id]/page": {
+          "moduleId": 84992,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setStaffActive",
+      "filename": "src/app/admin/security/actions.ts"
+    },
+    "60709e776590258782330c0807a9a6faad4f558603": {
+      "workers": {
+        "app/admin/security/[id]/page": {
+          "moduleId": 84992,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveStaff",
+      "filename": "src/app/admin/security/actions.ts"
+    }
+  },
+  "edge": {}
+}
